@@ -1,0 +1,62 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 22,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "art_pi2-debug",
+      "displayName": "ART-Pi2 (STM32H7R7L8H) Debug",
+      "inherits": "base",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/arm-none-eabi-m7.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "BOARD": "art_pi2"
+      }
+    },
+    {
+      "name": "art_pi2-release",
+      "displayName": "ART-Pi2 (STM32H7R7L8H) Release (Os)",
+      "inherits": "base",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/arm-none-eabi-m7.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "MinSizeRel",
+        "BOARD": "art_pi2"
+      }
+    },
+    {
+      "name": "host-sim",
+      "displayName": "Host Simulator (Ubuntu / Windows Native)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "BOARD": "host_sim"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "art_pi2-debug",
+      "configurePreset": "art_pi2-debug"
+    },
+    {
+      "name": "art_pi2-release",
+      "configurePreset": "art_pi2-release"
+    },
+    {
+      "name": "host-sim",
+      "configurePreset": "host-sim"
+    }
+  ]
+}

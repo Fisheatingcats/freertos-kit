@@ -1,0 +1,25 @@
+# Build artifacts
+build/
+out/
+*.elf
+*.bin
+*.hex
+*.map
+*.lst
+
+# Third-party read-only SDKs (fetched via cmake/fetch_deps.py)
+third_party/FreeRTOS-Kernel/
+third_party/cmsis-core/
+third_party/cmsis-device-h7rs/
+third_party/stm32h7rsxx-hal-driver/
+
+# Local-only private notes & machine configs (NEVER commit to remote!)
+docs/local/
+*.local.md
+
+# IDE & OS clutter
+.cache/
+compile_commands.json
+.DS_Store
+Thumbs.db
+*.swp

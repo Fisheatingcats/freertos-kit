@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build: ART-Pi2 (Debug)",
+      "type": "shell",
+      "command": "cmake --preset art_pi2-debug && cmake --build --preset art_pi2-debug",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "Build: Host Simulator",
+      "type": "shell",
+      "command": "cmake --preset host-sim && cmake --build --preset host-sim",
+      "group": "build",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "Flash: ART-Pi2 via STM32CubeProgrammer (ST-Link)",
+      "type": "shell",
+      "command": "STM32_Programmer_CLI -c port=SWD -w build/art_pi2-debug/app/freertos-kit.bin 0x08000000 -v -rst",
+      "dependsOn": "Build: ART-Pi2 (Debug)",
+      "problemMatcher": []
+    }
+  ]
+}

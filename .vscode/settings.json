@@ -1,0 +1,10 @@
+{
+  "cmake.useCMakePresets": "always",
+  "cmake.configureOnOpen": false,
+  "clangd.arguments": [
+    "--compile-commands-dir=${workspaceFolder}/build/art_pi2-debug",
+    "--background-index",
+    "--header-insertion=never"
+  ],
+  "files.eol": "\n"
+}
